@@ -1683,3 +1683,148 @@ footer{view-transition-name:mt-foot}
 .cta .btn-ghost:hover,.cta .btn-ghost-cta:hover{color:#fff;border-color:var(--accent-on-dark)}
 .trust{background:var(--paper-2)}
 footer .foot-col a:hover,footer .foot-bot a:hover{color:var(--accent-on-dark)}
+
+/* ============================================================
+   SZATA GRAFICZNA JAK W DEMIE ABC REMONTU (Szymon 27.11.2026: „weź jeszcze szatę graficzną z abcremontu")
+   Układ i kształty 1:1 ze skórki ABC: szeryf Fraunces wersalikami w nagłówkach, Satoshi w treści,
+   przyciski-pigułki, menu w pigułce na środku paska, telefon z prawej, hero z tekstem z lewej
+   i zdjęciem ciętym ukośnymi pasami (X) z prawej, nagłówki podstron w tym samym języku,
+   sekcja „Czym się zajmuję" z wysokimi kartami, CTA z dużym numerem.
+   KOLORY zostają z logo ABC (60/30/10 z poprzedniej zmiany): biel, grafit, cegłowa czerwień.
+   Blok MUSI zostać ostatni - wygrywa nad resztą.
+   ============================================================ */
+:root{
+  --font-display:'Fraunces','Georgia',serif;
+  --font-body:'Satoshi','Helvetica Neue',Arial,sans-serif;
+  --r-sm:14px;--r-md:18px;--r-lg:24px;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 0;letter-spacing:-.005em}
+h1,h2{text-transform:uppercase;line-height:1.02}
+h3{letter-spacing:0}
+.eyebrow{color:var(--accent-d);font-family:var(--font-body);font-weight:500;letter-spacing:.12em}
+.eyebrow::before{background:var(--accent)}
+
+/* przyciski = pigułki jak u wzorca; czerwień zostaje na głównym przycisku (10 %) */
+.btn{border-radius:999px;font-weight:500;letter-spacing:.01em}
+.btn-accent,.btn-accent[data-accent-d]{background:var(--accent);border:1px solid var(--accent);color:#fff;box-shadow:none}
+.btn-accent:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+/* pasek: zawsze jasny, nazwa z lewej, menu w pigułce na środku, telefon z prawej */
+.nav,.nav.is-stuck,.nav.nav-solid{background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid transparent;box-shadow:none}
+.nav.is-stuck{border-bottom-color:var(--line)}
+.nav::after{display:none}
+.brand .name{font-family:var(--font-display);text-transform:uppercase;font-weight:600;letter-spacing:.01em}
+.nav .nav-links a:not(.btn-accent){color:var(--ink-soft);text-transform:none;letter-spacing:.01em;font-size:.95rem;font-weight:500}
+.nav .nav-links a:not(.btn-accent):hover,.nav .nav-links a.active:not(.btn-accent){color:var(--ink)}
+.nav .nav-links a:not(.btn-accent)::after{background:var(--accent)}
+.nav .nav-toggle span{background:var(--ink)}
+.nav .nav-links a.btn-accent,.nav:not(.nav-solid) .nav-links a.btn-accent{background:transparent;border:0;color:var(--ink);font-family:var(--font-display);font-size:1.15rem;font-weight:600;text-transform:none;letter-spacing:0;padding:.4rem 0;border-radius:0;box-shadow:none}
+.nav .nav-links a.btn-accent:hover,.nav:not(.nav-solid) .nav-links a.btn-accent:hover,
+.nav .nav-links a.btn-accent:focus-visible,.nav:not(.nav-solid) .nav-links a.btn-accent:focus-visible{background:transparent;color:var(--accent);filter:none;box-shadow:none}
+.nav .nav-links a.btn-accent .arr{color:var(--accent)}
+@media(min-width:681px){
+  .nav .nav-links{gap:0;flex:0 1 auto;margin-inline:auto;background:var(--paper-2);border-radius:999px;padding:.35rem .5rem!important;box-shadow:0 1px 2px rgba(20,20,20,.05),0 8px 24px -14px rgba(20,20,20,.28)}
+  .nav .nav-links a:not(.btn-accent){padding:.45rem 1.05rem;border-radius:999px}
+  .nav .nav-links a:not(.btn-accent)::after{display:none}
+  .nav .nav-links a:not(.btn-accent):hover,.nav .nav-links a.active:not(.btn-accent){background:#fff;box-shadow:0 1px 3px rgba(20,20,20,.1)}
+  .nav .nav-inner{height:80px}
+}
+@media(min-width:681px) and (max-width:1180px){
+  .nav .nav-links{margin-inline:auto 12rem}
+  .nav .nav-links a:not(.btn-accent){padding:.45rem .7rem}
+}
+@media(min-width:681px) and (max-width:960px){
+  .nav .nav-links a:not(.btn-accent){padding:.45rem .5rem;font-size:.88rem}
+  .brand .sub{display:none}
+}
+@media(max-width:680px){
+  .nav .nav-links{background:var(--paper)}
+  .nav .nav-links a.btn-accent{position:static;transform:none;border:1px solid var(--accent);border-radius:999px;padding:.7rem 1rem;font-family:var(--font-body);font-size:1rem;justify-content:center}
+}
+
+/* HERO: tekst na bieli z lewej, zdjęcie z prawej przecięte ukośnymi pasami */
+.hero-kw{position:relative;isolation:isolate;overflow:hidden;background:var(--paper);min-height:min(100svh,900px);display:flex;align-items:center;padding-block:clamp(5rem,11vh,8rem) clamp(3rem,8vh,5rem)}
+.hero-kw .wrap{position:relative;z-index:2}
+.kw-copy{max-width:min(36rem,46%)}
+.kw-kicker{display:block;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-d);margin-bottom:1.1rem}
+.kw-title{font-size:min(clamp(2.5rem,1.3rem + 3.3vw,4.4rem),9svh);line-height:.98;margin-bottom:1.4rem;text-wrap:balance}
+.kw-lead{font-size:clamp(1.05rem,1rem + .25vw,1.22rem);line-height:1.6;color:var(--ink-soft);max-width:34rem}
+.kw-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:2rem}
+.kw-actions .btn{padding:.95rem 1.8rem;font-size:1.02rem}
+.kw-tel{font-family:var(--font-display);font-weight:600;font-size:1.35rem;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--accent);padding-bottom:2px}
+.kw-tel:hover{color:var(--accent)}
+.kw-art{position:absolute;top:0;bottom:0;right:0;width:52%;z-index:1;
+  clip-path:polygon(34% 6%,100% 6%,100% 100%,16% 100%,0 64%)}
+.kw-art img{width:100%;height:100%;object-fit:cover;display:block}
+.kw-bar{position:absolute;top:-20%;height:140%;width:clamp(26px,3.4vw,52px);background:var(--paper);z-index:2;pointer-events:none}
+.kw-bar1{left:44%;transform:rotate(-34deg)}
+.kw-bar2{left:60%;transform:rotate(34deg)}
+@media(max-width:900px){
+  .hero-kw{flex-direction:column;align-items:stretch;min-height:0;padding-top:4rem;padding-bottom:0}
+  .kw-copy{max-width:none}
+  .kw-art{position:relative;width:100%;height:clamp(260px,52vw,420px);margin-top:2.5rem;order:2;
+    clip-path:polygon(0 18%,30% 0,100% 0,100% 100%,0 100%)}
+  .kw-bar1{left:38%}.kw-bar2{left:62%}
+}
+
+/* „Czym się zajmuję": wstęp + wysokie karty z podpisem; grafitowe tło trzyma 30 % */
+.kw-what{background:var(--dark);color:#fff}
+.kw-what .kw-what-top{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,5vw,5rem);align-items:end;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.kw-what .kw-what-top .head{margin-bottom:0}
+.kw-what h2{color:#fff}
+.kw-what .eyebrow{color:var(--accent-on-dark)}
+.kw-what .eyebrow::before{background:var(--accent-on-dark)}
+.kw-what .kw-what-top p{color:rgba(255,255,255,.76);font-size:var(--text-lg);line-height:1.6}
+.kw-what .gateway{aspect-ratio:4/5;border-radius:var(--r-md)}
+.kw-what .gateway::after{background:linear-gradient(180deg,transparent 50%,rgba(20,20,20,.74))}
+.kw-what .gateway .g-ttl{font-family:var(--font-display);text-transform:uppercase;font-weight:600;font-size:1.5rem;letter-spacing:0}
+@media(max-width:800px){.kw-what .kw-what-top{grid-template-columns:1fr}}
+
+/* sekcje, karty, galeria - zaokrąglenia jak u wzorca */
+.opinie{background:var(--paper-2)}
+.tile,.tile img,.svc-row-art,.svc-row-art img,.split-art,.svc,.op-card,.faq-item{border-radius:var(--r-md)}
+.op-card{background:var(--paper);box-shadow:none;border:1px solid var(--line)}
+.num,.svc .ic{color:var(--accent-d)}
+.svc{background:var(--paper);border:1px solid var(--line);box-shadow:none}
+
+/* nagłówki podstron w tym samym języku co hero: biel + zdjęcie cięte ukośnie */
+.pagehead{background:var(--paper);min-height:clamp(380px,52svh,560px);align-items:center;border-bottom:0}
+.pagehead::after{display:none}
+.pagehead img{left:auto;right:0;width:52%;clip-path:polygon(30% 0,100% 0,100% 100%,12% 100%,0 60%)}
+.pagehead .wrap{color:var(--ink);padding-block:clamp(5rem,11vh,7rem) 3rem}
+.pagehead h1{color:var(--ink);text-shadow:none;max-width:12ch}
+.pagehead .eyebrow{color:var(--accent-d)}
+.pagehead .eyebrow::before{background:var(--accent)}
+.pagehead p{color:var(--ink-soft);text-shadow:none;max-width:34ch}
+@media(max-width:800px){
+  .pagehead{flex-direction:column;align-items:stretch;min-height:0}
+  .pagehead img{position:relative;width:100%;height:240px;order:2;clip-path:polygon(0 20%,30% 0,100% 0,100% 100%,0 100%)}
+  .pagehead .wrap{padding-block:2.5rem 1.5rem}
+}
+
+/* CTA: ciemny blok z dużym numerem, jak u wzorca */
+.cta::before{display:none}
+.cta h2{font-size:clamp(2.2rem,1.4rem + 3vw,4rem)}
+.cta .btn-light{border-radius:999px}
+.kw-bigtel{display:inline-block;font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,1.2rem + 3vw,3.6rem);color:#fff;margin-top:1.2rem;white-space:nowrap}
+.kw-bigtel:hover{color:var(--accent-on-dark)}
+footer .name{font-family:var(--font-display);text-transform:uppercase;font-weight:600}
+footer h4{color:var(--accent-on-dark)}
+/* telefon poza pigułką, przypięty do prawej krawędzi paska (jak u wzorca) */
+@media(min-width:681px){
+  .nav .nav-inner{position:relative}
+  .nav .nav-links{margin-inline:auto 14rem}
+  .nav .nav-links a.btn-accent,.nav:not(.nav-solid) .nav-links a.btn-accent{position:absolute;right:0;top:50%;transform:translateY(-50%);--klocek-stoi:translateY(-50%);margin:0}
+  .nav .nav-links a.btn-accent:hover,.nav:not(.nav-solid) .nav-links a.btn-accent:hover,
+  .nav .nav-links a.btn-accent:focus-visible{transform:translateY(-50%)}
+}
+@media(min-width:681px) and (max-width:1180px){.nav .nav-links{margin-inline:auto 12.5rem}}
+@media(max-width:680px){.brand .name{font-size:1rem}}
+@media(min-width:681px) and (max-width:1180px){.brand .name{font-size:1rem}}
+/* poprawki po bramkach: hero mieści się w pierwszym ekranie razem z paskiem, telefon w pasku z oddechem, długa nazwa w kontakcie bez łamania */
+.hero-kw{min-height:min(calc(100svh - 80px),820px)}
+@media(min-width:681px){.nav .nav-links a.btn-accent,.nav:not(.nav-solid) .nav-links a.btn-accent{padding:.55rem 1rem}}
+.contact-grid h2{font-size:clamp(1.25rem,.9rem + 1.5vw,2.2rem);overflow-wrap:normal}
