@@ -6,17 +6,17 @@
 
 :root{
   /* PALETA — jasna, architektoniczna, chłodna */
-  --paper:#F2F1EE;          /* główne tło */
-  --paper-2:#E5E3DE;        /* sekcje alternatywne (chłodny jasny szary) */
-  --paper-3:#E5E3DE;        /* delikatne wypełnienia */
-  --ink:#1E1C1A;            /* tekst główny — chłodny grafit */
-  --ink-soft:#38332F;       /* nagłówki drugorzędne */
-  --muted:#88837B;          /* tekst poboczny */
-  --line:rgba(30,28,26,.12);/* hairline */
-  --accent:#836A42;         /* stonowany petrol-slate — jedyny akcent */
-  --accent-d:#67522F;
-  --accent-soft:rgba(131,106,66,.10);
-  --dark:#1E1C1A;           /* sekcje ciemne (stopka/CTA) */
+  --paper:#FFFFFF;          /* główne tło */
+  --paper-2:#F3F3F2;        /* sekcje alternatywne (chłodny jasny szary) */
+  --paper-3:#E8E8E7;        /* delikatne wypełnienia */
+  --ink:#141414;            /* tekst główny — chłodny grafit */
+  --ink-soft:#2B2B2B;       /* nagłówki drugorzędne */
+  --muted:#5E5E5E;          /* tekst poboczny */
+  --line:rgba(20,20,20,.12);/* hairline */
+  --accent:#B02400;         /* stonowany petrol-slate — jedyny akcent */
+  --accent-d:#8E1D00;
+  --accent-soft:rgba(176,36,0,.08);
+  --dark:#161616;           /* sekcje ciemne (stopka/CTA) */
 
   /* HOVER ZDJĘĆ — JEDEN standard dla całego silnika (decyzja K. 04.08.2026, artefakt z wariantami).
      AKTUALNE (K.+Szymon 09.08.2026, wybór z artefaktu 6 wariantów): zoom 1.05 przy 1.4s -
@@ -1658,10 +1658,28 @@ footer{view-transition-name:mt-foot}
 
 
 /* === auto-paleta z marki klienta (źródło: bank palet (skórka dawała brąz)) === */
-:root{--accent:#627949;--accent-d:#4F6435;--accent-soft:rgba(98,121,73,0.10);--paper:#FAFAF9;--paper-2:#EFF0EE;--paper-3:#E5E7E4;--ink:#20211E;--ink-soft:#474845;--muted:#7B7C79;--line:rgba(32,33,30,.12);}
+:root{--accent:#B02400;--accent-d:#8E1D00;--accent-soft:rgba(176,36,0,.08);--paper:#FFFFFF;--paper-2:#F3F3F2;--paper-3:#E8E8E7;--ink:#141414;--ink-soft:#2B2B2B;--muted:#5E5E5E;--line:rgba(20,20,20,.12);--dark:#161616;}
 .btn-accent{color:#fff}
 .nav .nav-links a.btn-accent{color:#fff}
 .btn-accent[data-accent-d],.cta-d .btn-accent{color:#fff}
 
 /* === szary tekst dociągnięty do czytelności (WCAG 4.5 na wszystkich tłach) === */
-:root{--muted:#666765;}
+:root{--muted:#5E5E5E;}
+
+/* === Paleta z logo (Szymon 27.11.2026): zasada 60/30/10 ===
+   60 % biel (tła sekcji), 30 % grafit jak czarne litery logo (pasek haseł, pas z kategoriami,
+   CTA, stopka), 10 % cegłowa czerwień z dachu logo (przyciski, kreski, nagłówki-etykiety).
+   Czerwień #B02400 na ciemnym tle ma za mały kontrast dla tekstu, dlatego tam jaśniejszy odcień. */
+:root{--accent-on-dark:#E25A3C}
+.gateways-band{background:var(--dark)}
+.cta{background:var(--dark);color:#fff}
+.cta h2{color:#fff}
+.cta p{color:rgba(255,255,255,.74)}
+.cta .eyebrow{color:var(--accent-on-dark)}
+.cta .eyebrow::before{background:var(--accent-on-dark)}
+.cta .btn-light{background:var(--accent);color:#fff}
+.cta .btn-light:hover{background:var(--accent-d)}
+.cta .btn-ghost,.cta .btn-ghost-cta{color:#fff;border-color:rgba(255,255,255,.3)}
+.cta .btn-ghost:hover,.cta .btn-ghost-cta:hover{color:#fff;border-color:var(--accent-on-dark)}
+.trust{background:var(--paper-2)}
+footer .foot-col a:hover,footer .foot-bot a:hover{color:var(--accent-on-dark)}
